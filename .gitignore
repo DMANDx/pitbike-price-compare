@@ -1,5 +1,26 @@
+# Build outputs
 bin/
 obj/
-.vs/
+dist/
+
+# Solution/project files (not published)
+PriceListComparer.sln
+src/
+
+# Local artifacts
 *.user
 *.suo
+
+# VS
+.vs/
+
+# Temp
+*.tmp
+
+# Keep these for release repo (override ignores):
+!PriceListComparer.exe
+!README.md
+!data/
+!data/**
+!out/
+!out/**
