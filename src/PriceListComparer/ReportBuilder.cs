@@ -157,9 +157,28 @@ internal static class ReportBuilder
 
             if (errors.Count > 0)
             {
+                var reasons = new List<string>();
+                if (sku.Length == 0)
+                    reasons.Add("Пустой артикул");
+                if (fields.Count != 3)
+                    reasons.Add("Неверное число колонок");
+                if (!hasPrice)
+                    reasons.Add(string.IsNullOrWhiteSpace(Field(fields, 1))
+                        ? "Пустая цена"
+                        : "Некорректная цена");
+                else if (price <= 0)
+                    reasons.Add("Цена ≤ 0");
+                if (!hasStock)
+                    reasons.Add(string.IsNullOrWhiteSpace(Field(fields, 2))
+                        ? "Пустой остаток"
+                        : "Некорректный остаток");
+                else if (stock < 0)
+                    reasons.Add("Отрицательный остаток");
+
                 var review = GetOrCreate(reviews, sku);
                 review.CatalogLines.Add(row.Line);
-                review.AddReason("Ошибка в строке каталога");
+                foreach (var reason in reasons)
+                    review.AddReason(reason);
                 review.AddDetail($"Строка {row.Line}: {string.Join("; ", errors)}.");
                 continue;
             }
@@ -235,9 +254,36 @@ internal static class ReportBuilder
 
             if (errors.Count > 0)
             {
+                var reasons = new List<string>();
+                if (sku.Length == 0)
+                    reasons.Add("Пустой артикул");
+                if (fields.Count != 5)
+                    reasons.Add("Неверное число колонок");
+                if (name.Length == 0)
+                    reasons.Add("Пустое название");
+                if (!hasPrice)
+                    reasons.Add(string.IsNullOrWhiteSpace(Field(fields, 2))
+                        ? "Пустая цена упаковки"
+                        : "Некорректная цена упаковки");
+                else if (packagePrice <= 0)
+                    reasons.Add("Цена упаковки ≤ 0");
+                if (!hasPack)
+                    reasons.Add(string.IsNullOrWhiteSpace(Field(fields, 3))
+                        ? "Пустая упаковка"
+                        : "Некорректная упаковка");
+                else if (unitsPerPack <= 0)
+                    reasons.Add("Нулевая упаковка");
+                if (!hasStock)
+                    reasons.Add(string.IsNullOrWhiteSpace(Field(fields, 4))
+                        ? "Пустой остаток упаковок"
+                        : "Некорректный остаток упаковок");
+                else if (stockPacks < 0)
+                    reasons.Add("Отрицательный остаток упаковок");
+
                 var review = GetOrCreate(reviews, sku);
                 review.PriceLines.Add(row.Line);
-                review.AddReason("Ошибка в строке прайса");
+                foreach (var reason in reasons)
+                    review.AddReason(reason);
                 review.AddDetail($"Строка {row.Line}: {string.Join("; ", errors)}.");
 
                 if (!hasPrice)

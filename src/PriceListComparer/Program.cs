@@ -2,16 +2,11 @@
 using PriceListComparer;
 
 Console.OutputEncoding = Encoding.UTF8;
-
-if (args.Any(a => a is "-h" or "--help"))
-{
-    Console.WriteLine(CliOptions.HelpText);
-    return 0;
-}
+Console.Title = "Сравнение каталога и прайса";
 
 try
 {
-    var options = CliOptions.Parse(args);
+    var options = RunOptions.Create();
     var catalogRows = CsvReader.Read(options.CatalogPath);
     var priceRows = CsvReader.Read(options.PricesPath);
 
@@ -30,18 +25,27 @@ try
     var csvPath = Path.Combine(options.OutputDirectory, "report.csv");
     var logPath = Path.Combine(options.OutputDirectory, "run-output.txt");
 
+    var log = new StringWriter();
+    ConsoleReportWriter.Write(log, report, reportPath, csvPath);
+
     File.WriteAllText(reportPath, markdown, new UTF8Encoding(false));
     File.WriteAllText(csvPath, csv, new UTF8Encoding(true));
-    File.WriteAllText(logPath, markdown, new UTF8Encoding(false));
+    File.WriteAllText(logPath, log.ToString(), new UTF8Encoding(false));
 
-    Console.WriteLine(markdown);
-    Console.Error.WriteLine($"Отчёт: {Path.GetFullPath(reportPath)}");
-    Console.Error.WriteLine($"CSV:    {Path.GetFullPath(csvPath)}");
+    Console.Write(log.ToString());
+
+    Console.WriteLine();
+    Console.WriteLine("Готово.");
+    Console.WriteLine("Нажмите Enter, чтобы закрыть окно...");
+    Console.ReadLine();
 
     return report.Reviews.Count > 0 ? 2 : 0;
 }
 catch (Exception ex)
 {
     Console.Error.WriteLine($"Ошибка: {ex.Message}");
+    Console.WriteLine();
+    Console.WriteLine("Нажмите Enter, чтобы закрыть окно...");
+    Console.ReadLine();
     return 1;
 }

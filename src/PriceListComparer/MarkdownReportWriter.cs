@@ -55,7 +55,7 @@ internal static class MarkdownReportWriter
 
         sb.AppendLine("---");
         sb.AppendLine();
-        sb.AppendLine("Отчёт сформирован автоматически. Данные не загружались на сайт или Авито.");
+        sb.AppendLine("Отчёт сформирован автоматически.");
         sb.AppendLine();
 
         return sb.ToString();
