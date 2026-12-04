@@ -60,16 +60,3 @@ PBM-101;240;6
 PBM-205;Трос;2400;10;2
 ```
 
-## Структура проекта
-
-```text
-data/                         исходные CSV
-src/PriceListComparer/        консольное приложение
-  ReportBuilder.cs            нормализация, проверки и сравнение
-  LicenseLimit.cs             демо-лимит в 10 строк и исключение для сообщения о лицензии
-  MarkdownReportWriter.cs     отчёт report.md
-  CsvReportWriter.cs          отчёт report.csv
-out/                          готовый результат запуска
-```
-
-Данные вымышленные, цены указаны в рублях.
