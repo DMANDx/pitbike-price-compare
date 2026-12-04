@@ -24,3 +24,7 @@ src/
 !data/**
 !out/
 !out/**
+
+# Local docs (do not commit)
+DOCS_CODEMAP_FOR_ME.md
+AGENTS.md
